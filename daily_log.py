@@ -51,3 +51,5 @@ def main():
 # Run only when executed directly, not when a different script imports its functions
 if __name__=="__main__":
     main()
+
+# As for my reflection, I think what was difficult was knowing what to append and what to log, also adding the encoding='utf-8' was cool as it allows special characters and emojis in the log!
