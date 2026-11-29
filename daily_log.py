@@ -48,6 +48,6 @@ def get_user_input():
 def main():
     open_and_edit_file('log.txt')
 
-# Run only when executed directly, not when another script imports its functions
+# Run only when executed directly, not when a different script imports its functions
 if __name__=="__main__":
     main()
