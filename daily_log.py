@@ -45,8 +45,49 @@ def get_user_input():
     
     return None
 
+def find_entries(filename, phrase):
+    """Return the log lines whose entry text contains phrase, ignoring capitalization."""
+    matches = []
+    with open(filename, 'r', encoding='utf-8') as file:
+        for line in file:
+            # Split off the date so only the entry text is searched
+            entry_text = line.partition(' | ')[2]
+            if phrase.lower() in entry_text.lower():
+                matches.append(line.rstrip('\n'))
+    return matches
+
+def search_log(filename):
+    """Ask for word(s) and print every matching log line."""
+    phrase = input('Search for word(s):\n').strip()
+
+    if not phrase:
+        print('Nothing was entered. Please enter something to search for.')
+        return
+
+    try:
+        matches = find_entries(filename, phrase)
+    except FileNotFoundError:
+        print("You don't have a log yet. Add an entry first!")
+        return
+
+    if matches:
+        for line in matches:
+            print(line)
+    else:
+        print(f"No entries found for '{phrase}'")
+
 def main():
-    open_and_edit_file('log.txt')
+    """Show the menu and run the chosen option."""
+    print('1. Add an entry')
+    print('2. Search for word(s)')
+    choice = input('Choose an option:\n').strip()
+
+    if choice == '1':
+        open_and_edit_file('log.txt')
+    elif choice == '2':
+        search_log('log.txt')
+    else:
+        print('Please choose 1 or 2.')
 
 # Run only when executed directly, not when a different script imports its functions
 if __name__=="__main__":
