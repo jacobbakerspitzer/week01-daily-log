@@ -9,8 +9,6 @@ appends a dated line to `log.txt`. The assignment and stretch goals are in `READ
 - Windows, PowerShell, VS Code
 - Virtual environment in `.venv`
 
-<!-- Add or correct anything above, e.g. your exact Python version. -->
-
 ## Commands
 
 ```powershell
@@ -28,13 +26,37 @@ There are no automated tests or linter yet.
 - Open `log.txt` in append mode (`"a"`) to add entries; `"w"` would erase the log.
 - `log.txt` and `.venv/` are gitignored. Never commit them.
 
-## Rules
+## How I want you to work
 
-<!--
-Write your rules here, one short bullet each. Questions to answer:
-- Should Claude write the code, or give hints and let you write it?
-- How much explanation do you want with each change?
-- Any style preferences (naming, comments, quotes)?
-- When should Claude commit, and what should commit messages look like?
-- Is there anything Claude should always ask about first?
--->
+ - Plan first: describe your approach and wait for my OK before editing any files
+ - I will revise, review, and scaffold, but you will construct the core logic. 
+  - Make small changes, one feature at a time. 
+ - Explain every change made in plain language; I review every diff before committing
+ - Never delete or overwrite 'log.txt' contents
+
+ ## Rules
+
+ ### Workflow
+ - Propose a plan and and wait for my OK before editing files
+ - One feature per change; keep diffs small
+ - Ask before adding any new dependency
+
+### Never
+ - Never delete or overwrite log.txt
+ - Never commit directly to main; use a branch
+ - Never put API keys in code; read them from .env
+
+### Conventions
+ - Functions get a one line docstring
+ - Bad input prints a friendly message, never a traceback
+
+### Verify 
+ - Run pytest after every change and report the result
+ - If a test fails, stop and explain before fixing
+
+### Communicate
+ - Explain each change in plain language 
+ - Say "I'm not sure" instead of guessing
+
+## Definition of Done With Current Adjustment
+ - No pytest tests fail; all edge cases are handled
